@@ -26,7 +26,7 @@ admin.options.FORMFIELD_FOR_DBFIELD_DEFAULTS.pop(models.DateField, None)
 admin.options.FORMFIELD_FOR_DBFIELD_DEFAULTS.pop(models.TimeField, None)
 
 
-class LimitlessAdminSite(admin.AdminSite):
+class DaisyAdminSite(admin.AdminSite):
     password_change_template = 'admin/registration/password_change_form.html'
     password_change_done_template = 'admin/registration/password_change_done.html'
     site_title = getattr(settings, 'ADMIN_TITLE', None) or "Admin"

@@ -98,12 +98,17 @@ def get_value_by_key(query, key):
 
 @register.simple_tag
 def is_active_choice(choice, spec):
-    try:
+    if hasattr(spec, "lookup_kwarg"):
         filter_key = spec.lookup_kwarg
-    except AttributeError:
+    elif hasattr(spec, "parameter_name"):
         filter_key = spec.parameter_name
+    else:
+        filter_key = spec.field_generic
 
-    filter_values = spec.request.GET.get(filter_key.replace('__exact', '__in'))
+    if hasattr(spec, 'request'):
+        filter_values = spec.request.GET.get(filter_key.replace('__exact', '__in'))
+    else:
+        filter_values = ""
     current_choice_value = get_value_by_key(choice['query_string'], filter_key)
     if current_choice_value and filter_values:
         if current_choice_value in filter_values.split(','):
@@ -112,4 +117,7 @@ def is_active_choice(choice, spec):
 
 @register.simple_tag
 def get_active_filters_count(cl):
-    return len(cl.filter_params)
+    if hasattr(cl, 'filter_params'):
+        return len(cl.filter_params)
+
+    return 0

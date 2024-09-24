@@ -5,4 +5,4 @@ from . import module_settings  # noqa
 
 
 class DashboardConfig(apps.AdminConfig):
-    default_site = getattr(settings, 'DEFAULT_ADMIN_SITE_CLASS', 'daisyui_dashboard.admin.LimitlessAdminSite')
+    default_site = getattr(settings, 'DEFAULT_ADMIN_SITE_CLASS', 'django_daisy.admin.DaisyAdminSite')

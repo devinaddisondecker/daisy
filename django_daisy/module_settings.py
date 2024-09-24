@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.utils.translation import gettext_lazy as _
 
 # overriding template
 settings.FORM_RENDERER = 'django.forms.renderers.TemplatesSetting'
@@ -12,7 +13,7 @@ settings.TEMPLATES[0]['DIRS'] += [
 ]
 
 settings.TEMPLATES[0]['OPTIONS']['libraries'] = {
-    'dash_tags': 'daisyui_dashboard.templatetags.dash_tags'
+    'dash_tags': 'django_daisy.templatetags.dash_tags'
 }
 
 # add dashboard static files dir
@@ -21,3 +22,12 @@ settings.STATICFILES_DIRS += [
 ]
 
 settings.X_FRAME_OPTIONS = 'SAMEORIGIN'
+
+settings.APPS_REORDER = {
+    'auth': {
+        'icon': 'icon-shield-check',
+        'name': _('Authentication'),
+        'hide': False,
+        'app': 'users',
+    },
+}
